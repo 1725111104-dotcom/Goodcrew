@@ -34,7 +34,7 @@ Plataforma para formar equipos equilibrados con inteligencia artificial y evalua
 cp .env.example .env
 ```
 
-Completa `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (en Project Settings → API) y `SESSION_SECRET`. Para generar el secreto:
+Completa `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` y `SUPABASE_SECRET_KEY` (en Project Settings → API Keys; también se aceptan las claves antiguas `SUPABASE_ANON_KEY` y `SUPABASE_SERVICE_ROLE_KEY`) y `SESSION_SECRET`. Para generar el secreto:
 
 ```bash
 node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"

@@ -25,8 +25,9 @@ const config = {
   puerto: Number(env.PORT || 3000),
   appUrl: (env.APP_URL || `http://localhost:${env.PORT || 3000}`).replace(/\/$/, ''),
   supabaseUrl: (env.SUPABASE_URL || '').replace(/\/$/, ''),
-  supabaseServiceKey: env.SUPABASE_SERVICE_ROLE_KEY || '',
-  supabaseAnonKey: env.SUPABASE_ANON_KEY || env.SUPABASE_SERVICE_ROLE_KEY || '',
+  // Acepta las claves nuevas (sb_secret_ / sb_publishable_) y las antiguas (service_role / anon).
+  supabaseServiceKey: env.SUPABASE_SECRET_KEY || env.SUPABASE_SERVICE_ROLE_KEY || '',
+  supabaseAnonKey: env.SUPABASE_PUBLISHABLE_KEY || env.SUPABASE_ANON_KEY || env.SUPABASE_SECRET_KEY || env.SUPABASE_SERVICE_ROLE_KEY || '',
   bucketFotos: env.SUPABASE_BUCKET_FOTOS || 'fotos-perfil',
   openaiKey: env.OPENAI_API_KEY || '',
   openaiModelo: env.OPENAI_MODEL || 'gpt-4o-mini',
@@ -43,7 +44,7 @@ const config = {
 function validarConfig() {
   const faltan = [];
   if (!config.supabaseUrl) faltan.push('SUPABASE_URL');
-  if (!config.supabaseServiceKey) faltan.push('SUPABASE_SERVICE_ROLE_KEY');
+  if (!config.supabaseServiceKey) faltan.push('SUPABASE_SECRET_KEY');
   if (!config.secretoSesion || config.secretoSesion.length < 32) faltan.push('SESSION_SECRET (mínimo 32 caracteres)');
   return faltan;
 }
